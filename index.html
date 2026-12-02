@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bartholomew Akor – Technical Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF1F6;
+    --sheet: #F8FAFC;
+    --ink: #11233A;
+    --ink-soft: #4A5D75;
+    --line: #9DB2CB;
+    --blue: #1B4F8F;
+    --mark: #B8322F;
+    --focus: #1B4F8F;
+    --grid: rgba(157, 178, 203, .28);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0C1B2E;
+      --sheet: #112640;
+      --ink: #E6EEF8;
+      --ink-soft: #9FB4CE;
+      --line: #35527A;
+      --blue: #8DBBF0;
+      --mark: #F2C14E;
+      --focus: #F2C14E;
+      --grid: rgba(53, 82, 122, .4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0C1B2E;
+    --sheet: #112640;
+    --ink: #E6EEF8;
+    --ink-soft: #9FB4CE;
+    --line: #35527A;
+    --blue: #8DBBF0;
+    --mark: #F2C14E;
+    --focus: #F2C14E;
+    --grid: rgba(53, 82, 122, .4);
+    color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--sheet); z-index: 19; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; gap: 2px; padding: 0 12px; background: var(--sheet); border-bottom: 2px solid var(--ink); overflow-x: auto; }
+  .nav a { padding: 13px 10px; color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .nav a:hover { color: var(--blue); }
+  .nav a[aria-current="true"] { border-bottom-color: var(--mark); font-weight: 600; }
+  .nav #theme { margin-left: auto; flex-shrink: 0; }
+  h2 { scroll-margin-top: 76px; }
+  .chip { font: inherit; font-size: 15px; font-weight: 600; padding: 7px 14px; min-height: 38px; color: var(--blue); background: transparent; border: 2px solid var(--blue); cursor: pointer; }
+  .chip:hover { background: var(--paper); }
+  .chip[aria-pressed="true"] { background: var(--blue); color: var(--sheet); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  #count { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+  .project[hidden], .more[hidden] { display: none; }
+  .project { transition: border-color .2s; }
+  .project:hover { border-color: var(--blue); }
+  .toggle { margin-top: 14px; }
+  .more > :first-child { margin-top: 12px; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  h1, h2, h3 { font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; margin: 0; line-height: 1.05; }
+  h1 { font-size: clamp(48px, 11vw, 96px); font-weight: 700; letter-spacing: .005em; }
+  h2 { font-size: 34px; font-weight: 600; margin-bottom: 18px; }
+  h3 { font-size: 26px; font-weight: 600; }
+
+  /* Hero: an engineering drawing title block */
+  .sheet { border: 2px solid var(--ink); background: var(--sheet); }
+  .sheet-head { padding: 28px 24px 24px; border-bottom: 2px solid var(--ink); }
+  .sheet-head p { margin: 14px 0 0; font-size: 21px; max-width: 34em; color: var(--ink-soft); }
+  .block { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .cell { padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .block .cell:nth-last-child(-n+2) { border-bottom: 0; }
+  .cell dt { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .cell dd { margin: 0; font-weight: 500; }
+  .mark { color: var(--mark); font-weight: 600; }
+
+  section { margin-top: 56px; }
+  @media (max-width: 640px) { .nav a { padding: 13px 8px; } }
+  .lede { max-width: 38em; margin: 0; }
+  .lede + .lede { margin-top: 14px; }
+
+  /* Projects */
+  .project { background: var(--sheet); border: 1px solid var(--line); border-left: 6px solid var(--blue); padding: 20px 22px; margin-bottom: 18px; }
+  .project.featured { border-left-color: var(--mark); border-color: var(--ink); border-left-width: 6px; }
+  .project p { margin: 10px 0 0; max-width: 40em; }
+  .stack { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
+  .project ul { margin: 12px 0 0; padding-left: 20px; max-width: 40em; }
+  .project li { margin-bottom: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .links a { display: inline-block; padding: 8px 14px; border: 2px solid var(--blue); font-weight: 600; text-decoration: none; }
+  .links a:hover { background: var(--blue); color: var(--sheet); }
+
+  /* Skills */
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); border: 2px solid var(--ink); min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  th { width: 30%; font-weight: 600; border-right: 1px solid var(--line); }
+
+  /* Background */
+  .role { display: grid; grid-template-columns: 170px 1fr; gap: 6px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .role:first-of-type { border-top: 2px solid var(--ink); }
+  .role .when { color: var(--ink-soft); font-size: 15px; }
+  .role strong { display: block; font-weight: 600; }
+  .role span { color: var(--ink-soft); }
+
+  .contact a { font-size: 20px; font-weight: 600; }
+  .contact ul { list-style: none; margin: 0; padding: 0; }
+  .contact li { margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  footer { margin-top: 56px; color: var(--ink-soft); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .block { grid-template-columns: 1fr; }
+    .cell:nth-child(odd) { border-right: 0; }
+    .block .cell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+    .sheet-head p { font-size: 18px; }
+    .role { grid-template-columns: 1fr; }
+    h2 { font-size: 30px; }
+  }
+  @media print { body { background: #fff; } body::before, .nav, .chips, .toggle, #copy, #count { display: none; } .more[hidden] { display: block; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#background">Background</a>
+  <a href="#contact">Contact</a>
+  <button class="chip" id="theme" type="button" aria-label="Switch between light and dark theme">Light / Dark</button>
+</nav>
+<main class="wrap">
+
+  <header class="sheet">
+    <div class="sheet-head">
+      <h1>Bartholomew Namor Akor</h1>
+      <p>Mechanical engineer building software in Python and Go, and now learning full stack and AI engineering.</p>
+    </div>
+    <dl class="block">
+      <div class="cell"><dt>Discipline</dt><dd>Software development, mechanical engineering</dd></div>
+      <div class="cell"><dt>Training</dt><dd>Full Stack &amp; AI Engineering, Learn2Earn (since July 2026)</dd></div>
+      <div class="cell"><dt>Registered</dt><dd>COREN-certified engineer</dd></div>
+      <div class="cell"><dt>Based in</dt><dd>Makurdi, Benue State, Nigeria</dd></div>
+    </dl>
+  </header>
+
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p class="lede">I’m a mechanical engineer turned software developer, currently training in full stack and AI engineering at Learn2Earn. I focus on building practical software and strengthening my engineering foundations.</p>
+    <p class="lede">My development work centres on Python and Go, alongside HTML, CSS, JavaScript, React, JSON, Git and Linux, and I work with HTTP and APIs. I have built a command-line fundraising tracker with a live web progress page, a team helpdesk system with unit tests and pull-request reviews, a text-adventure game and an equipment-lending program. I enjoy turning ideas into working software, and I’m building up my grasp of algorithms, data structures and software design so I understand how systems work, not just how to use a tool.</p>
+    <p class="lede">Before software, I spent years as an engineer and operations professional. I maintained construction vehicles and equipment on a road project, taught mechanical engineering at Federal Polytechnic Bauchi, coordinated LPG and propane loading and fleet logistics at Alles Charis Gas, led relief and construction material deliveries to IDP camps in Benue State, and supervised building and mechanical works at Federal Polytechnic Wannune. That work taught me to plan carefully, keep accurate records, lead teams and fix faults at the root, and I bring those habits to my code.</p>
+    <p class="lede">I’m interested in the meeting point of software engineering and AI: using modern AI tools well while still understanding the systems underneath. I keep building projects, and I’m looking for opportunities to collaborate, contribute and grow as a software engineer. Outside work I play chess and mentor young engineers.</p>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <div class="chips" role="group" aria-label="Filter projects by technology">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="python" aria-pressed="false">Python</button>
+      <button class="chip" type="button" data-f="go" aria-pressed="false">Go</button>
+      <button class="chip" type="button" data-f="javascript" aria-pressed="false">JavaScript</button>
+      <button class="chip" type="button" data-f="unittest" aria-pressed="false">unittest</button>
+      <button class="chip" type="button" data-f="git" aria-pressed="false">Git</button>
+    </div>
+    <p id="count" aria-live="polite">Showing 5 of 5 projects</p>
+
+    <article class="project featured" data-tags="python javascript git">
+      <h3>Contribution Tracker</h3>
+      <p class="stack">Python, HTML, CSS, JavaScript, JSON, Git, GitHub Pages</p>
+      <p>A command-line app and a web progress page for tracking group fundraising against a ₦500,000 target. The admin records contributions in the terminal, and the web page shows the amount raised, a progress bar and the list of contributors.</p>
+      <ul>
+        <li>Add, edit, delete and search contributions, with a warning when a name already exists.</li>
+        <li>Password-protected admin actions, with hashed passwords and an audit log of every login and change.</li>
+        <li>One-step undo from an automatic backup, CSV export and printable HTML receipts.</li>
+        <li>Separate modules for configuration, storage, reports, receipts and admin.</li>
+      </ul>
+      <div class="links">
+        <a href="https://barthynarms.github.io/contribution/">Open the progress page</a>
+        <a href="https://github.com/barthynarms/contribution">View the code</a>
+      </div>
+    </article>
+
+    <article class="project" data-tags="python unittest git">
+      <h3>CampusFlow</h3>
+      <p class="stack">Python, unittest, Git, GitHub pull requests</p>
+      <p>A command-line helpdesk system built with a partner in a six-hour sprint. My part covered ticket creation, input validation, the priority engine and the unit tests, and every change went through a pull-request review.</p>
+    </article>
+
+    <article class="project" data-tags="python unittest git">
+      <h3>The Lost Lighthouse</h3>
+      <p class="stack">Python, unittest, Git</p>
+      <p>A text-adventure game with unit tests and a README, built lesson by lesson with Git version control.</p>
+    </article>
+
+    <article class="project" data-tags="python">
+      <h3>Equipment Lending Program</h3>
+      <p class="stack">Python standard library</p>
+      <p>A program that manages equipment inventory, borrowing, returns and reports.</p>
+    </article>
+
+    <article class="project" data-tags="python go">
+      <h3>Practice programs in Python and Go</h3>
+      <p class="stack">Python, Go</p>
+      <ul>
+        <li>Python: an interactive calculator with history and result recall, a text analyser that counts vowels, consonants, digits and punctuation, and age-category and voting-eligibility checkers.</li>
+        <li>Go: a quadratic equation solver, a Celsius-to-Fahrenheit converter, a min/max finder and an alphanumeric character counter.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><th scope="row">Languages</th><td>Python, Go, JavaScript, React, HTML, CSS</td></tr>
+          <tr><th scope="row">Practices</th><td>Linux, HTTP and APIs, unit testing with unittest, Git and GitHub workflows, pull-request reviews, JSON data handling, command-line tools</td></tr>
+          <tr><th scope="row">Learning now</th><td>Full stack development and AI engineering</td></tr>
+          <tr><th scope="row">Engineering</th><td>Preventive and corrective maintenance, building services, fleet and asset management, HSE compliance, technical reporting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <div class="role">
+      <div class="when">July 2026 to present</div>
+      <div><strong>Fellow, Full Stack &amp; AI Engineering</strong><span>Learn2Earn, Otukpo campus</span></div>
+    </div>
+    <div class="role">
+      <div class="when">August 2025 to May 2026</div>
+      <div><strong>Engineer II, Department of Physical Planning</strong><span>Federal Polytechnic Wannune, Benue State</span></div>
+    </div>
+    <div class="role">
+      <div class="when">October 2023 to May 2025</div>
+      <div><strong>Control and Planning Manager, then Logistics Operations Coordinator</strong><span>Alles Charis Gas Limited</span></div>
+    </div>
+    <div class="role">
+      <div class="when">January 2022 to October 2023</div>
+      <div><strong>Field Manager</strong><span>Children of Rural Africa, Benue State</span></div>
+    </div>
+    <div class="role">
+      <div class="when">2011 to 2017</div>
+      <div><strong>B.Sc. Mechanical Engineering, Second Class Upper</strong><span>Federal University of Agriculture, Makurdi</span></div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <ul>
+      <li><a href="mailto:sendogmatic@gmail.com">sendogmatic@gmail.com</a> <button class="chip" id="copy" type="button">Copy email</button></li>
+      <li><a href="tel:+2347055568613">+234 705 556 8613</a></li>
+      <li><a href="https://www.linkedin.com/in/bartholomew-akor-042901453/">LinkedIn profile</a></li>
+      <li><a href="https://github.com/barthynarms">GitHub profile</a></li>
+    </ul>
+  </section>
+
+  <footer>Bartholomew Namor Akor, Makurdi, Nigeria.</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  var cards = document.querySelectorAll('.project');
+  cards.forEach(function (p, i) {
+    var kids = [].slice.call(p.children).filter(function (c) { return c.tagName !== 'H3' && !c.classList.contains('stack'); });
+    var more = kids.slice(1);
+    if (!more.length) return;
+    var box = document.createElement('div');
+    box.className = 'more'; box.id = 'more' + i;
+    more.forEach(function (m) { box.appendChild(m); });
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip toggle'; b.setAttribute('aria-controls', box.id);
+    function set(open) { box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide details' : 'Show details'; }
+    set(p.classList.contains('featured'));
+    b.addEventListener('click', function () { set(box.hidden); });
+    p.appendChild(b); p.appendChild(box);
+  });
+
+  var chips = document.querySelectorAll('[data-f]'), count = document.getElementById('count');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      var f = c.getAttribute('data-f'), n = 0;
+      cards.forEach(function (p) {
+        var show = f === 'all' || (p.getAttribute('data-tags') || '').split(' ').indexOf(f) > -1;
+        p.hidden = !show; if (show) n++;
+      });
+      count.textContent = 'Showing ' + n + ' of ' + cards.length + ' projects';
+    });
+  });
+
+  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); });
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('section h2').forEach(function (h) { io.observe(h); });
+  }
+
+  var cb = document.getElementById('copy');
+  cb.addEventListener('click', function () {
+    function done(msg) { cb.textContent = msg; setTimeout(function () { cb.textContent = 'Copy email'; }, 2000); }
+    try { navigator.clipboard.writeText('sendogmatic@gmail.com').then(function () { done('Copied'); }, function () { done('Copy failed'); }); }
+    catch (e) { done('Copy failed'); }
+  });
+})();
+</script>
+</body>
+</html>
